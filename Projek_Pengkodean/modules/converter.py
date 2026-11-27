@@ -66,9 +66,6 @@ def parse_nominal_from_ocr(full_text):
     return "0"
 
 def extract_provider_nominal_ocr(img_input, provider_name="SeaBank"):
-    """
-    Ekstrak gambar dan lakukan pembacaan OCR Cerdas untuk mendapatkan nominal.
-    """
     if isinstance(img_input, Image.Image):
         raw_img = img_input.convert('RGB')
     else:
@@ -94,14 +91,10 @@ def extract_provider_nominal_ocr(img_input, provider_name="SeaBank"):
     
     return raw_img, digits_found, extracted_date, extracted_ref, full_ocr
 
-# Alias Kompatibilitas Lengkap (Mencegah ImportError)
 extract_multi_fields_ocr = extract_provider_nominal_ocr
 extract_nominal_ocr = extract_provider_nominal_ocr
 
 def extract_roi_and_foreground(img_input, target_size=(280, 80)):
-    """
-    Ekstraksi ROI & Masker Piksel Teks (Foreground Only)
-    """
     if isinstance(img_input, Image.Image):
         raw_img = img_input.convert('L')
     else:
@@ -120,8 +113,9 @@ def extract_roi_and_foreground(img_input, target_size=(280, 80)):
     
     if bbox:
         cropped_text = binary_pil.crop(bbox)
-        w = bbox - bbox
-        h = bbox - bbox
+        # Perbaikan Sintaksis Tuple Indexing:
+        w = bbox[2] - bbox[0]
+        h = bbox[3] - bbox[1]
         aspect_ratio = w / float(max(h, 1))
     else:
         aspect_ratio = 1.0
