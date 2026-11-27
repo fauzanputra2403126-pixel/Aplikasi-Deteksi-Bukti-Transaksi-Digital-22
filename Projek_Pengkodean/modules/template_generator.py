@@ -41,8 +41,9 @@ def generate_reference_template(nominal_str="120000", provider_name="SeaBank", w
         font = ImageFont.load_default()
         
     bbox = draw.textbbox((0, 0), formatted_display, font=font)
-    tw = bbox - bbox
-    th = bbox - bbox
+    # Perbaikan Sintaksis Tuple Indexing:
+    tw = bbox[2] - bbox[0]
+    th = bbox[3] - bbox[1]
     
     x_pos = max((width - tw) // 2, 5)
     y_pos = max((height - th) // 2, 5)
